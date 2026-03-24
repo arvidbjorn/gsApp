@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid App</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #00ff00; /* Your background color */
+            height: 100vh;
+            display: grid;
+            /* Example: 3x3 grid using percentages */
+            grid-template-columns: repeat(3, 33.33%);
+            grid-template-rows: repeat(3, 33.33%);
+            align-items: center;
+            justify-items: center;
+            overflow: hidden;
+        }
+
+        .cross {
+            position: relative;
+            width: 20px;
+            height: 20px;
+        }
+
+        .cross::before, .cross::after {
+            content: '';
+            position: absolute;
+            background-color: #00dd00;
+        }
+
+        /* Horizontal bar */
+        .cross::before {
+            top: 45%; left: 0; width: 100%; height: 12%;
+        }
+
+        /* Vertical bar */
+        .cross::after {
+            left: 45%; top: 0; width: 12%; height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="cross"></div><div class="cross"></div><div class="cross"></div>
+    <div class="cross"></div><div class="cross"></div><div class="cross"></div>
+    <div class="cross"></div><div class="cross"></div><div class="cross"></div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>
